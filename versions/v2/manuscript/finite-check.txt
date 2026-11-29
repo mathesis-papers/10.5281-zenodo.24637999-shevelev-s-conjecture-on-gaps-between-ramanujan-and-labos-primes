@@ -1,0 +1,7 @@
+Exact integer sieve through 200000; trial division through each witness window.
+radius prime left right F(left) n F(right) L_n lower_bound_on_R_n lower_bound_on_gap
+1 13 25 27 4 4 3 19 28 9
+4 59 114 122 14 14 12 113 123 10
+8 449 890 906 68 68 67 883 907 24
+12 673 1334 1358 96 96 94 1321 1359 38
+The lower bounds follow from a finite dip; no exact R_n values are inferred.

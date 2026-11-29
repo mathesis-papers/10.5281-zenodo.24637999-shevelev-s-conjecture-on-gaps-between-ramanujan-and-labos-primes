@@ -1,0 +1,15 @@
+{
+  "id": "shevelev-2012-conjecture-40",
+  "revision": 2,
+  "problem_ids": ["shevelev-2012-conjecture-40"],
+  "topic": "Unbounded same-index differences between the Ramanujan and Labos primes, as posed in Shevelev's Conjecture 40",
+  "title": "Shevelev's conjecture on gaps between Ramanujan and Labos primes",
+  "creators": [
+    {"name": "Haobo Ma", "affiliation": "ChronoAI Pte Ltd, Singapore"},
+    {"name": "Wenlin Zhang", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  ],
+  "abstract": "We prove Shevelev's Conjecture 40 (Journal of Integer Sequences 15, 2012, Article 12.5.4, section 11, p. 14): the difference R_n-L_n between the nth Ramanujan prime and the nth Labos prime exceeds any prescribed bound at arbitrarily large indices. A prime-free interval about twice a prime gives a drop in the dyadic prime count, separating the first attainment of a level from the point after which the count never falls below that level. The Chinese remainder theorem and Dirichlet's theorem give such intervals of arbitrary length.",
+  "summary": "For every pair of nonnegative integers H and N, some positive n >= N satisfies R_n-L_n > H. The Lean declaration result proves this quantified statement; the accompanying finite examples give individual gap lower bounds.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/37f55f0e4bc22e4060eceaa6157ffa7641a3fefe/D5/S3/Arith/Primes/ShevelevConjectureForty.lean#L273"
+}

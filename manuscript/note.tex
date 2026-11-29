@@ -1,0 +1,145 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Shevelev's conjecture on gaps between Ramanujan and Labos primes},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Same-index Ramanujan and Labos prime gaps; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Shevelev's conjecture on gaps between Ramanujan and Labos primes}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Shevelev's Conjecture~40 \cite[\S11, p.~14]{shevelev}: the difference $R_n-L_n$ between the
+$n$th Ramanujan prime and the $n$th Labos prime exceeds any prescribed
+bound at arbitrarily large indices. A prime-free interval about twice a
+prime gives a drop in the dyadic prime count, separating the first
+attainment of a level from the point after which the count never falls
+below that level. The Chinese remainder theorem and Dirichlet's theorem
+give such intervals of arbitrary length.
+\end{abstract}
+
+\section{First attainment and permanent attainment}
+For real $x\ge 0$, let $\pi(x)$ count primes at most $x$ and let
+$F(x)=\pi(x)-\pi(x/2)$ count primes in $(x/2,x]$. For a positive integer
+$n$, the Labos prime $L_n$ is the least positive integer $m$ with
+$F(m)=n$. The Ramanujan prime $R_n$ is the least positive integer $m$
+such that $F(x)\ge n$ for every real $x\ge m$. These are Shevelev's
+Definitions~3 and~1, respectively \cite[pp.~1--2]{shevelev}; the
+permanent-threshold formulation of $R_n$ is also used by Sondow
+\cite[p.~630]{sondow}.
+
+Shevelev proved that $R_{n+1}-L_n$ is unbounded
+\cite[\S4, Proposition~18]{shevelev} and asked whether the same holds
+with the \emph{same} index \cite[\S11, Conjecture~40, p.~14]{shevelev}.
+The shifted gap includes the additional term $R_{n+1}-R_n$; the result
+below instead uses a later drop strictly below a level already reached.
+
+\begin{theorem}\label{thm:main}
+For all nonnegative integers $H$ and $N$, there is a positive integer
+$n\ge N$ such that $R_n-L_n>H$. In particular,
+$\limsup_{n\to\infty}(R_n-L_n)=+\infty$.
+\end{theorem}
+
+\begin{proof}
+The prime number theorem gives $F(x)\sim x/(2\log x)$ as
+$x\to\infty$ \cite[\S27.12, Eq.~27.12.4]{nist}, since
+$\pi(x/2)/(x/\log x)\to 1/2$. Thus $R_n$ exists.
+All changes in $F$ occur at integers, so $F(x)=F(\lfloor x\rfloor)$.
+On the integers $F(0)=0$ and $F(m)-F(m-1)\le 1$ for $m\ge 1$:
+the upper endpoint can admit at most one prime and the lower endpoint
+can only remove primes. Consequently, whenever $F(b)\ge n>0$ at an
+integer $b$, the first integer with $F(m)\ge n$ is positive, at most $b$,
+and has $F(m)=n$. This proves existence of $L_n$ as well.
+
+Fix an integer $h\ge 1$. For each nonzero integer $j$ with $|j|\le h$,
+choose a distinct prime $q_j>2h+2$. The congruences
+\[
+  a\equiv -j\,2^{-1} \pmod{q_j}\qquad(0<|j|\le h)
+\]
+have a simultaneous solution $a$ modulo $Q=\prod_{0<|j|\le h}q_j$ by
+the Chinese remainder theorem; the inverse is taken modulo $q_j$.
+Every residue is nonzero modulo its corresponding $q_j$, since
+$0<|j|<q_j$, so $\gcd(a,Q)=1$. Dirichlet's theorem
+\cite[\S27.12, preceding Eq.~27.12.8]{nist} supplies a prime $p\equiv a\pmod Q$ with
+$p>Q+h+2$. For nonzero $j$ in the given range, $2p+j$ is a multiple of
+$q_j$ strictly greater than $q_j$. The central integer $2p$ is also
+composite. Hence $[2p-h,2p+h]$ contains no primes.
+
+Set $n=F(2p-1)$, which is positive because $p$ is in the counted
+interval. With the upper prime count constant across the prime-free
+window, monotonicity of the lower prime count gives
+\begin{equation}\label{eq:dip}
+  F(2p-h)\ge F(2p-1)=n>F(2p+h).
+\end{equation}
+More explicitly, the lower endpoint at $2p-1$ is $p-\tfrac12$,
+whereas the lower endpoint at $2p+h$ is at least $p$. Thus at least
+the prime $p$ is lost on the right. The first-attainment argument gives
+$L_n\le 2p-h$. The right-hand inequality in \eqref{eq:dip} rules out
+every permanent threshold at most $2p+h$, so $R_n>2p+h$. Therefore
+$R_n-L_n>2h$.
+
+For the prescribed $H$ and $N$, take $h=H+1$ and choose the prime $p$
+above sufficiently large that $F(2p-1)\ge N$. This choice is possible
+by Dirichlet's theorem and the limit $F(x)\to\infty$. The asserted
+inequality follows.
+\end{proof}
+
+Theorem~\ref{thm:main} also recovers Shevelev's shifted-index bound
+\cite[\S4, Proposition~18]{shevelev}: the permanent threshold $R_{n+1}$
+is at least $R_n$, so $R_{n+1}-L_n\ge R_n-L_n$.
+
+Venkat's Theorem~5.1 and equation~(5.1) \cite[\S5, p.~5]{venkat} also
+imply the same-index conclusion. For each positive integer $B$ they give
+an integer $H>B$ and arbitrarily large even integers $X$ with
+$F(X+2H)<F(X+B)=F(X)$.
+At level $n=F(X)$ this gives $L_n\le X$ and $R_n>X+2H$, so
+$R_n-L_n>B$ at arbitrarily large levels. The argument above needs only a single prime at the
+lower endpoint, for which Dirichlet's theorem suffices.
+
+\paragraph{Formal statements.}
+The Lean declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/37f55f0e4bc22e4060eceaa6157ffa7641a3fefe/D5/S3/Arith/Primes/ShevelevConjectureForty.lean#L273}{\texttt{result}}
+proves the quantified assertion of Theorem~\ref{thm:main}, using the
+real-threshold definition of $R_n$ and the positive-integer first-attainment
+definition of $L_n$. The declaration
+\href{https://github.com/the-omega-institute/trureturing/blob/37f55f0e4bc22e4060eceaa6157ffa7641a3fefe/D5/S3/Arith/Primes/PrimeDoubleCompositeWindow.lean#L80}{\texttt{exists\_prime\_double\_composite\_window}}
+proves the prime-free-window assertion for arbitrary radius and arbitrary
+lower bound on $p$.
+
+\begin{thebibliography}{9}
+\bibitem{shevelev} V. Shevelev, \emph{Ramanujan and Labos Primes, Their
+Generalizations, and Classifications of Primes}, Journal of Integer
+Sequences \textbf{15} (2012), Article 12.5.4.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL15/Shevelev/shevelev19.pdf}{Journal version};
+\href{https://arxiv.org/abs/0909.0715v13}{arXiv:0909.0715v13}.
+\bibitem{sondow} J. Sondow, \emph{Ramanujan Primes and Bertrand's Postulate},
+American Mathematical Monthly \textbf{116} (2009), 630--635.
+\href{https://doi.org/10.1080/00029890.2009.11920980}{doi:10.1080/00029890.2009.11920980}.
+\bibitem{venkat} S. Venkat, \emph{Ramanujan primes and primes of exponent
+one in products of consecutive integers}, Hexagon preprint (2026),
+\href{https://hexagonmath.org/2611.00598v1}{2611.00598v1}.
+\bibitem{nist} NIST Digital Library of Mathematical Functions,
+Chapter 27, \emph{Functions of Number Theory},
+\href{https://dlmf.nist.gov/27.12}{\S27.12}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons
+Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

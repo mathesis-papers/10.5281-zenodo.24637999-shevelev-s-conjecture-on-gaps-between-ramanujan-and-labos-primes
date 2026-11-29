@@ -1,0 +1,41 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:shevelev-2012-conjecture-40:2:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "37f55f0e4bc22e4060eceaa6157ffa7641a3fefe",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/37f55f0e4bc22e4060eceaa6157ffa7641a3fefe/D5/S3/Arith/Primes/ShevelevConjectureForty.lean#L273"
+      },
+      "lineage": "collected:shevelev-2012-conjecture-40:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "shevelev-2012-conjecture-40",
+      "scope": "in_scope",
+      "statement": "For all nonnegative integers $H$ and $N$, there is a positive integer\n$n\\ge N$ such that $R_n-L_n>H$. In particular,\n$\\limsup_{n\\to\\infty}(R_n-L_n)=+\\infty$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Shevelev's conjecture on gaps between Ramanujan and Labos primes",
+      "toolchain": null,
+      "version": 2,
+      "work": "shevelev-2012-conjecture-40"
+    }
+  ]
+}
