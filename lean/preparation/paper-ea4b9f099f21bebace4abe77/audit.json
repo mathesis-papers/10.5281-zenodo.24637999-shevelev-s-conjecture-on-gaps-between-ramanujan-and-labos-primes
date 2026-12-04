@@ -1,0 +1,133 @@
+{
+  "schema": "mathesis.paper-target-audit.v1",
+  "repository": "mathesis-papers/10.5281-zenodo.24637999-shevelev-s-conjecture-on-gaps-between-ramanujan-and-labos-primes",
+  "target_id": "paper-ea4b9f099f21bebace4abe77",
+  "source_digest": "a9e2756d2010c23bc1e632cf0491af14b00633660ce87127fe4a1660d6383c91",
+  "proposal_digest": "b9f67bc2f33c539abba14910cc4567ef34565f780f1fff9bb6b58af91df06b91",
+  "reviewer_operation": "97ef2825041b4ba5ab742a427f081843c1c7f8a95d8216edf25191c9b714013b",
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "source_completeness_argument": "The abstract describes the separating dip, the first section defines the count and both minima, and the proof establishes threshold existence and constructs admissible windows before deriving the selected local result. The proposal's local_bounds excerpt reproduces the complete selected conclusion anchor, from the positive level F(2p−1) through the strict gap R_n−L_n>2h. The Lean body gives these conclusions for every supplied admissible window using the same level for both least elements. The local proof uses primality, positive radius, and closed-window prime-freeness. The construction establishes realizability, and the threshold argument supplies existence without strengthening the antecedent. The additional strict Labos bound follows by applying first attainment one integer before the nonprime left endpoint. After the local paragraph, the manuscript chooses a radius and a sufficiently large prime to prove the theorem with two cutoffs and infinite limsup, then gives the shifted-index recovery and Venkat's separate route. Those results and the two reported formal declarations explain the selected argument's role and provenance. The bibliography and license supply attribution and publication context. The four finite examples listed in the inventory are separate results in companion members. All mathematical clauses needed for the selected conditional result are accounted for. Pinned elaboration and the scope of prior formal coverage remain unverified in this source audit.",
+  "clauses": [
+    {
+      "clause": "authors",
+      "verdict": "matches",
+      "quantifiers": "The author block identifies two individual authors. The mathematical quantifiers range over the window and threshold data independently of the attribution.",
+      "definitions": "The manuscript lists Haobo Ma at ChronoAI Pte Ltd, Singapore, and Wenlin Zhang at both the National University of Singapore and ChronoAI Pte Ltd, Singapore. Both readings preserve these affiliations.",
+      "hypotheses": "The author comment supplies provenance. Positive radius, primality, and absence of primes in the closed window supply the mathematical premises.",
+      "conclusion": "The Lean comment attributes the selected written local argument to Haobo Ma and Wenlin Zhang in 2026, in agreement with the author block and manuscript date.",
+      "boundary_cases": "The two affiliations in the author block belong to Zhang, while Ma has the single ChronoAI affiliation. This distinction is preserved in both readings.",
+      "nonvacuity": "The named article actually gives the local dip and endpoint derivation in its proof, grounding the attribution in written mathematical work.",
+      "dependencies": "The author line establishes authorship of the note. The first section and bibliography assign the earlier threshold definitions and related results to their cited sources.",
+      "scope_and_credit": "The attribution covers the paper's local proof using one prime crossing the lower endpoint. Both readings leave priority for the full local formal statement unresolved."
+    },
+    {
+      "clause": "mechanism",
+      "verdict": "matches",
+      "quantifiers": "The enclosing proposition applies the mechanism to each positive integer radius and each prime with the required closed window. The level is determined by that window.",
+      "definitions": "Writing a=2p−h, c=2p−1, and b=2p+h, the fragment compares F at these three arguments and uses the two defining least-element sets at n=F(c).",
+      "hypotheses": "The positive radius places c in [a,b]. Primality of p and prime-freeness of the entire closed interval give the lower-endpoint loss and the constant upper count.",
+      "conclusion": "The count is at least n at a and strictly below n at b. The resulting least first attainment lies at or before a, and the least permanent threshold lies after b.",
+      "boundary_cases": "At h=1 the first two arguments coincide. The right endpoint b is an allowed test argument for every candidate permanent threshold at or below b.",
+      "nonvacuity": "For h=1 and p=13, the window contains only the integers 25, 26, and 27, all composite. The prime 13 is counted at c=25.",
+      "dependencies": "The lower prime counts are nested as the arguments increase. At b the lower count includes p, while at c it excludes p. Threshold existence and first exact attainment convert the count comparisons into the two bounds.",
+      "scope_and_credit": "The abstract's qualitative description refers to Ma and Zhang's local argument. The precise positive level and signed gap appear in the body of the proof and in the target."
+    },
+    {
+      "clause": "count_and_thresholds",
+      "verdict": "matches",
+      "quantifiers": "Both candidate sets range over natural numbers m with m>0. Permanence quantifies over every real x≥m, and the selected level n is a positive natural number.",
+      "definitions": "For x≥0 the filtered range enumerates natural primes through floor(x) inclusively. The two counts subtract to give the cardinality of primes in (x/2,x]. The witness conditions use IsLeast, which requires membership as well as minimality.",
+      "hypotheses": "All calls relevant to the result are in the manuscript's nonnegative domain. The window implies a>0 and a≤c≤b, and each permanence argument is at least its positive candidate threshold.",
+      "conclusion": "The Labos set requires exact equality F(m)=n. The Ramanujan set requires the weak inequality n≤F(x) at every real x from m onwards. Their least elements have the manuscript's meanings.",
+      "boundary_cases": "At zero the range contributes no primes. Shared primes through x/2 cancel, including a prime at x/2, and a prime at x is included whenever x>x/2. An empty counting interval gives zero.",
+      "nonvacuity": "The chosen prime is counted at c, giving a positive level. The manuscript's first-attainment and growth arguments give members of the two candidate sets at this level.",
+      "dependencies": "The lower prime set is contained in the upper prime set for x≥0, so natural-number subtraction agrees with the ordinary difference there. Well-ordering supplies minima once the sets are inhabited.",
+      "scope_and_credit": "The manuscript cites Shevelev's Definitions 3 and 1 for Labos and Ramanujan primes respectively, and cites Sondow for the real permanent-threshold formulation."
+    },
+    {
+      "clause": "threshold_proof",
+      "verdict": "matches",
+      "quantifiers": "The manuscript proves permanent-threshold existence at every positive level and first exact attainment by any integer where that level has been reached or exceeded. The target uses these at n=F(c).",
+      "definitions": "The candidate for first attainment must be a positive integer and hit the level exactly. The permanent candidate is a positive integer with a weak lower bound on the entire following real ray.",
+      "hypotheses": "The local left count gives F(a)≥n>0 at the positive integer a. The real growth of F provides a permanent candidate for that same level as a consequence of the underlying mathematics.",
+      "conclusion": "The existential fragment requires actual least elements of both sets and includes L≤a. The quoted asymptotic and first-hit facts justify those assertions as proof dependencies.",
+      "boundary_cases": "Since F(0)=0, the first integer reaching or exceeding a positive n is at least 1. Its predecessor has count below n. The signed upper step bound, equivalently F(m)≤F(m−1)+1, forces the count at the hit to equal n and allows downward jumps elsewhere.",
+      "nonvacuity": "Eventual growth yields an integer after which all real counts are at least n. The integer a supplies a point by which first attainment occurs, so neither least-element assertion can hold vacuously.",
+      "dependencies": "The paper uses the prime number theorem to obtain F(x)∼x/(2 log x) and hence divergence to infinity. Upper-count increases are at most one per integer step, and lower-count changes can only reduce F. Both prime counts are constant between successive integers.",
+      "scope_and_credit": "The selected result requires the two minima at its chosen level. The all-level existence result and the full asymptotic are supporting mathematics. The manuscript cites DLMF §27.12 for the prime number theorem."
+    },
+    {
+      "clause": "realizable_window",
+      "verdict": "matches",
+      "quantifiers": "The source constructs a prime above any prescribed cutoff for each positive integer radius. The Lean antecedent admits every prime at that radius whose window is prime-free.",
+      "definitions": "The premise excludes primality for each natural q with a≤q≤b in real arithmetic. Every prime in the real interval is an integer represented by one of those q.",
+      "hypotheses": "The target assumes h>0, Nat.Prime p, and the closed-window exclusion. The congruences and p>Q+h+2 are conditions used to construct witnesses for this premise.",
+      "conclusion": "The construction realizes the precise prime-free premise used by the target. The proposed implication then applies to any such window, regardless of its origin.",
+      "boundary_cases": "The offsets −h and h are included in the congruence construction, and 2p is composite at offset zero. The local deduction starts at h=1. Under the target premise h≥p would put p itself inside the interval, so h<p.",
+      "nonvacuity": "Each odd q_j exceeds |j| and yields a nonzero residue modulo q_j. Distinct q_j give a coprime CRT class, and Dirichlet supplies primes arbitrarily far along that class. The size cutoff makes every noncentral multiple strictly larger than its divisor.",
+      "dependencies": "The construction uses distinct sufficiently large primes, inversion of 2 modulo each q_j, the Chinese remainder theorem, and Dirichlet's theorem. The local implication consumes the resulting prime-freeness and primality.",
+      "scope_and_credit": "Ma and Zhang's written construction establishes that the local premises occur for every positive radius. Its standalone existence assertion with an arbitrary cutoff is a separate inventory entry."
+    },
+    {
+      "clause": "local_bounds",
+      "verdict": "matches",
+      "quantifiers": "The local bounds apply to every h and p satisfying the stated premises. The target binds one specified level n=F(2p−1) and uses it for both threshold witnesses.",
+      "definitions": "The endpoints and reference argument use ordinary real arithmetic on integers. Each witness is the least element of its defining set, and the final difference is taken after casting both witnesses to signed integers.",
+      "hypotheses": "Prime-freeness makes the upper prime count constant over [a,b], and h≥1 gives a≤c≤b. The center prime satisfies c/2<p≤c and p≤b/2.",
+      "conclusion": "The target includes n>0, F(a)≥F(c)=n>F(b), L≤a, R>b, and R−L>2h. The gap follows from R>b, L≤a, and b−a=2h.",
+      "boundary_cases": "At h=1 the left count equals n. Since a is a nonprime integer greater than p, a−1 is positive and π(a−1)=π(a). Thus F(a−1)≥F(a)≥n and L≤a−1, justifying the extra L<a conjunct. Testing permanence at b excludes R=b.",
+      "nonvacuity": "Prime-freeness forces h<p and therefore a>0. At c the prime p belongs to (c/2,c], so the two witnesses are required at a genuine positive level.",
+      "dependencies": "Monotonicity of the lower count yields the weak left comparison, and the inclusion of p in the lower count at b makes the right comparison strict. First exact attainment and eventual growth supply the least elements. Signed subtraction preserves the strict difference.",
+      "scope_and_credit": "The excerpt preserves the full selected local conclusion. Ma and Zhang state the weak Labos bound explicitly. The proposal retains it and identifies the strict version as a consequence of the boundary argument."
+    },
+    {
+      "clause": "reported_formal_scope",
+      "verdict": "matches",
+      "quantifiers": "The manuscript reports a main declaration quantified over the main theorem's cutoffs and a window declaration quantified over radius and prime cutoff. The proposed local body quantifies over an already supplied admissible window.",
+      "definitions": "The formal-statements paragraph reports real permanence and positive-integer first attainment for the main declaration. The local target gives its own count and least-element expressions in those terms.",
+      "hypotheses": "The manuscript's two links provide provenance for reported formal work. The target's local antecedent consists of the radius, prime, and closed-window conditions.",
+      "conclusion": "The comment accurately states that the manuscript reports the main theorem and window existence. The source names the two declarations and describes their stated coverage.",
+      "boundary_cases": "An arbitrary center cutoff belongs to the reported existence declaration. The source's selected local conclusion instead fixes its level through the supplied center and uses both included window endpoints.",
+      "nonvacuity": "The reported existence declaration concerns the production of admissible windows. For the audited implication, the written construction and the explicit h=1 example establish realizability directly.",
+      "dependencies": "The proposal imports Mathlib and expresses the local proposition directly. The manuscript's pinned links identify reported prior work and supply no premise to the target.",
+      "scope_and_credit": "The report names result and exists_prime_double_composite_window. The inventory describes overlap in component bounds and a proof at a selected window. Full prior coverage of the universal local conditional remains unresolved."
+    },
+    {
+      "clause": "window_separation_references",
+      "verdict": "matches",
+      "quantifiers": "The credited permanence formulation ranges over all real arguments at or above the chosen positive integer. The Labos definition minimizes over positive integers attaining the specified positive level.",
+      "definitions": "The bibliographic entries identify Shevelev's 2012 article and Sondow's 2009 article. The first section explicitly connects them to the two threshold definitions and the permanent-threshold formulation.",
+      "hypotheses": "The references ground attribution for the definitions. The window and prime hypotheses come from the local count argument in the manuscript.",
+      "conclusion": "The Lean comment follows the source's attribution of the threshold definitions to Shevelev and its citation of Sondow for the use of real permanence.",
+      "boundary_cases": "The credited permanent-threshold formulation includes the candidate threshold itself, so a count below n at the right endpoint excludes a candidate equal to that endpoint.",
+      "nonvacuity": "The two cited definitions are used at the concrete positive level F(2p−1). The paper's proof of threshold existence makes both minima meaningful there.",
+      "dependencies": "The selected statement uses the definitions credited in these references, and threshold existence uses the independent prime-count growth and first-attainment arguments.",
+      "scope_and_credit": "The proposal credits Shevelev and Sondow in the roles identified by the manuscript. The local endpoint deduction is attributed separately to Ma and Zhang."
+    },
+    {
+      "clause": "original_question",
+      "verdict": "matches",
+      "quantifiers": "Shevelev's question concerns unbounded same-index gaps across indices. The selected statement gives bounds at the particular index fixed by each admissible window.",
+      "definitions": "Both witnesses in the Lean fragment use n, so the gap compares R_n and L_n. The source observes that the shifted gap also includes the term R_{n+1}−R_n.",
+      "hypotheses": "The local inequality follows from the supplied window, the positive level, and the two threshold definitions. Shevelev's historical shifted-index result serves as context.",
+      "conclusion": "The mapped fragment has a strict signed same-index gap, consistent with the mathematical distinction in the cited paragraph. The manuscript proves unboundedness after it varies the radius and center.",
+      "boundary_cases": "At the least positive radius the local gap still strictly exceeds 2h. The zero cutoffs and the positive witness index in the global theorem belong to its subsequent quantification.",
+      "nonvacuity": "Admissible windows occur for each positive radius, and their positive levels are given by the count at c. The local witnesses require actual first and permanent attainment.",
+      "dependencies": "The global proof adds the availability of arbitrarily large centers at each radius and eventual growth of F. The shifted recovery then uses monotonicity of permanent thresholds in the level.",
+      "scope_and_credit": "The proposal preserves Shevelev's credit for Proposition 18 and Conjecture 40, and attributes the written prime-window argument to Ma and Zhang."
+    },
+    {
+      "clause": "related_oscillation",
+      "verdict": "matches",
+      "quantifiers": "The reported Venkat pattern fixes a positive B, then an integer H>B, and holds at arbitrarily large even X. The mapped fragment uses the dip pattern for comparison with a statement universally quantified over admissible windows.",
+      "definitions": "Both arguments use the same dyadic count F. In the comparison the level is F(X), while the target defines its own level as F(c) for the furnished prime window.",
+      "hypotheses": "The Venkat comparison starts with the reported equality of two counts and a later strict dip. The proposal derives its own count comparison from prime-freeness and the prime crossing the lower counting endpoint.",
+      "conclusion": "The contextual excerpt records the reported oscillation and the note's threshold deduction. The mapped fragment expresses only the selected local dip with its weak left inequality and strict right inequality.",
+      "boundary_cases": "The reported route has exact equality F(X+B)=F(X). The target keeps the weak comparison F(a)≥F(c), with equality at h=1 because a=c. A strict dip at the included test argument rules out permanence through that point in either argument.",
+      "nonvacuity": "For the reported route, arbitrarily large X and eventual growth make F(X) positive and arbitrarily large. The local antecedent has its own realizations from the prime-window construction.",
+      "dependencies": "The comparison cites Venkat's Theorem 5.1 and equation (5.1). The target's local mechanism uses the single prime p, the threshold facts, and the given window. Dirichlet's theorem supplies such windows in the manuscript.",
+      "scope_and_credit": "The readings credit Venkat for the oscillation result as reported by the note and credit Ma and Zhang for the written window argument. The proposal uses this excerpt as mathematical comparison and provenance."
+    }
+  ]
+}
